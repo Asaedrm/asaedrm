@@ -1,2 +1,2 @@
 pub mod skills;
-pub use skills::{get_skill_details, SkillData};
+pub use skills::{SkillData, get_skill_details};

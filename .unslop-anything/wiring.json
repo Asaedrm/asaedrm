@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "targets": [
+    "index.html",
+    "style/site.css",
+    "src"
+  ],
+  "items": [
+    {
+      "kind": "file",
+      "value": "index.html",
+      "file": "index.html",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css",
+      "line": 6,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "style/output.css",
+      "line": 8,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "style/site.css",
+      "line": 9,
+      "file": "index.html"
+    },
+    {
+      "kind": "file",
+      "value": "style/site.css",
+      "file": "style/site.css",
+      "line": 1
+    }
+  ]
+}

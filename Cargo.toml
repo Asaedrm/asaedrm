@@ -7,6 +7,8 @@ edition = "2024"
 leptos = { version = "0.8.17", features = ["csr"] }
 web-sys = "0.3.94"
 wasm-bindgen = "0.2.117"
+leptos_router = "0.8"
+pulldown-cmark = "0.13"
 [package.metadata.leptos]
 # Archivo final que Leptos inyectará en el HTML
 style-file = "style/output.css"
