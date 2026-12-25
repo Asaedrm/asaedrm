@@ -46,6 +46,7 @@ pub fn get_skill_details(name: &str) -> SkillData {
             projects: vec![
                 Project { name: "Ventu".to_string(), description: "Cliente de comercio compartido entre Next.js y Expo.".to_string() },
                 Project { name: "Medora".to_string(), description: "Agenda de citas para clínicas y consultorios en Angular.".to_string() },
+                Project { name: "Point".to_string(), description: "Punto de venta en Angular con una interfaz compartida entre la web y la aplicación de escritorio.".to_string() },
             ],
         },
         "Tailwind" => SkillData {
@@ -65,6 +66,7 @@ pub fn get_skill_details(name: &str) -> SkillData {
             projects: vec![
                 Project { name: "Forge Core".to_string(), description: "Bibliotecas de Rust para las API de Medora y Ventu. La versión 0.9 limita el acceso a las métricas y oculta los datos del proveedor en los errores de correo.".to_string() },
                 Project { name: "Este portafolio".to_string(), description: "Desarrollado con Leptos (CSR) y Rust.".to_string() },
+                Project { name: "Point".to_string(), description: "La caja de escritorio usa Tauri y Rust para recibir por la red local los códigos que escanea el celular.".to_string() },
             ],
         },
         "NestJS" => SkillData {

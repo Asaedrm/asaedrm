@@ -43,6 +43,14 @@
       <path d="M20 2 24 15 38 20 24 25 20 38 15 25 2 20 15 15Z" fill="#b24225"/>
       <path d="m20 12 3 8-3 8-3-8Z" fill="#fff6dd"/>
     </g>
+    <g id="point-logo" stroke="none" fill="#305df5">
+      <path d="M4 13 20 4l16 9-16 9zM4 19l4-2.25L20 23.5l12-6.75L36 19v3l-16 9-16-9zM4 25l16 9 16-9v5l-16 9-16-9z"/>
+    </g>
+    <g id="llanta">
+      <circle r="17" fill="#263e59"/>
+      <circle r="10" fill="#eff5f8"/>
+      <circle r="4" fill="#94acc6"/>
+    </g>
   </defs>
 
   <g aria-hidden="true">
@@ -196,4 +204,22 @@
     <path d="M481 368H482M486 368H487" stroke="#ffdf80"/>
     <path d="M557 394H574M225 399H250M34 419H100M653 409H684M327 448H354" stroke-width="1.7"/>
   </g>
+
+  <a href="#point" aria-label="Ir al proyecto Point" transform="translate(499 355)">
+    <title>Point, punto de venta</title>
+    <ellipse cx="102" cy="99" rx="108" ry="7" fill="#b6c9da" stroke="none"/>
+    <path d="M5 84V12Q5 4 14 4H126V84Z" fill="#fffdf6"/>
+    <path d="M126 17H155Q164 17 169 26L184 51L201 57Q206 58 206 65V84H126Z" fill="#7399f5"/>
+    <path class="glass" d="M136 25H157Q160 25 163 31L175 51H136Z" fill="#3e668d"/>
+    <path d="M141 43L151 32M148 45L154 38" stroke="#cee6f7" stroke-width="3"/>
+    <path d="M5 63H126V84H5Z" fill="#7399f5"/>
+    <path d="M136 59H146M182 51H173V45M15 12H116" stroke-width="3"/>
+    <rect x="2" y="72" width="207" height="12" rx="4" fill="#cbdcec"/>
+    <path d="M5 54H12V68H5Z" fill="#ee6943"/>
+    <path d="M192 60H205V68H192Z" fill="#ffdb80"/>
+    <use href="#point-logo" transform="translate(12 18) scale(.8)"/>
+    <text x="47" y="45" fill="#192f4b" stroke="none" font-family="DM Sans, sans-serif" font-size="29" font-weight="800" letter-spacing="-1.5">Point</text>
+    <use href="#llanta" x="40" y="84"/>
+    <use href="#llanta" x="163" y="84"/>
+  </a>
 </svg>

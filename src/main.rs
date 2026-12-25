@@ -37,6 +37,7 @@ fn Navigation() -> impl IntoView {
 
 #[component]
 fn NotFound() -> impl IntoView {
+    document().set_title("Página no encontrada | Asaed Reyes");
     view! { <section class="intro"><h1>"Página no encontrada"</h1><a class="text-link" href="/blog">"Volver al blog"</a></section> }
 }
 
@@ -57,6 +58,7 @@ fn App() -> impl IntoView {
                         <a href=EMAIL>"asaedreyesmedina@gmail.com"</a>
                     </div>
                     <a href="/">"Portafolio"</a>
+                    <a href="/blog">"Blog"</a>
                     <a href=GITHUB>"GitHub"</a>
                     <a href=LINKEDIN>"LinkedIn"</a>
                 </footer>

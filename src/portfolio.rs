@@ -10,8 +10,8 @@ fn Intro() -> impl IntoView {
                 <h1>"Asaed Reyes"</h1>
                 <p class="role">"Senior Frontend Engineer"</p>
                 <p class="lead">
-                    "Llevo más de cuatro años creando microfrontends y bibliotecas de componentes para productos financieros. También desarrollo servicios en Rust y uso "
-                    <a href="#desarrollo-ia">"agentes de IA"</a>" para probarlos."
+                    "Desde hace más de cuatro años creo microfrontends y componentes para productos financieros. También desarrollo servicios en Rust y los pruebo con "
+                    <a href="#desarrollo-ia">"agentes de IA"</a>"."
                 </p>
                 <div class="contact">
                     <a class="action" href=EMAIL>
@@ -45,6 +45,41 @@ fn PilotLink(href: &'static str, label: &'static str, access: &'static str) -> i
 }
 
 #[component]
+fn Point() -> impl IntoView {
+    view! {
+        <article id="point">
+            <h3>
+                <svg viewBox="0 0 40 40" aria-hidden="true">
+                    {leptos::svg::r#use().attr("href", "#point-logo")}
+                </svg>
+                "Point"
+            </h3>
+            <p>"Prototipo de punto de venta para tiendas con varias sucursales. Un QR vincula el celular a la caja de escritorio para escanear productos. Al simular el cobro, se actualiza el inventario y se genera un ticket digital."</p>
+            <p class="project-stack">"Angular, Tauri, Rust y Flutter"</p>
+            <details class="point-ticket">
+                <summary>
+                    "Ver ticket de ejemplo"
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M4 7L10 13L16 7"/>
+                    </svg>
+                </summary>
+                <div class="receipt">
+                    <strong>"Point · Venta simulada"</strong>
+                    <dl>
+                        <div><dt>"Refresco Cola 600 ml"</dt><dd>"$20.00"</dd></div>
+                        <div><dt>"Leche entera 1 L"</dt><dd>"$28.50"</dd></div>
+                        <div class="receipt-total"><dt>"Total MXN"</dt><dd>"$48.50"</dd></div>
+                        <div><dt>"Efectivo"</dt><dd>"$50.00"</dd></div>
+                        <div><dt>"Cambio"</dt><dd>"$1.50"</dd></div>
+                    </dl>
+                </div>
+                <p>"En Point Wallet, el comprador puede consultar sus tickets de distintas sucursales y descargarlos en PDF."</p>
+            </details>
+        </article>
+    }
+}
+
+#[component]
 fn Projects() -> impl IntoView {
     view! {
         <section class="section projects" id="proyectos" aria-labelledby="projects-title">
@@ -57,8 +92,8 @@ fn Projects() -> impl IntoView {
                         </svg>
                         "Medora"
                     </h3>
-                    <p>"Una agenda para clínicas y consultorios. Recepción registra pacientes y asigna citas por médico. Si dos personas eligen el mismo horario, solo se confirma una reserva."</p>
-                    <p class="stack">"Angular, Rust y PostgreSQL"</p>
+                    <p>"Agenda para clínicas y consultorios. Recepción registra pacientes y asigna citas por médico. Si dos personas eligen el mismo horario, solo se confirma una reserva."</p>
+                    <p class="project-stack">"Angular, Rust y PostgreSQL"</p>
                     <PilotLink
                         href="https://medora-pruebas.asaedrm.com/login"
                         label="Probar Medora"
@@ -73,20 +108,21 @@ fn Projects() -> impl IntoView {
                         "Ventu"
                     </h3>
                     <p>"Tienda web y móvil con un panel de pedidos. Las dos aplicaciones comparten un cliente de TypeScript. Con una cuenta de prueba puedes simular un pago y cancelar la compra."</p>
-                    <p class="stack">"Next.js, Expo y TypeScript"</p>
+                    <p class="project-stack">"Next.js, Expo y TypeScript"</p>
                     <PilotLink
                         href="https://ventu-pruebas.asaedrm.com/catalogo"
                         label="Ver catálogo de Ventu"
                         access="Sin iniciar sesión"
                     />
                 </article>
+                <Point/>
             </div>
             <article class="forge" id="forge">
                 <div>
                     <h3>"Forge Core"</h3>
                     <p>"Construí las API de Medora y Ventu con las mismas bibliotecas de Rust. Cada aplicación gestiona sus propios datos. La herramienta de línea de comandos permite crear módulos y probar actualizaciones en una copia del proyecto."</p>
                     <p>"Durante la validación de Forge 0.9, las dos API procesaron "<strong>"72 000 solicitudes sin errores"</strong>" en una prueba local de 30 minutos."</p>
-                    <p class="stack">"Rust, Axum y PostgreSQL"</p>
+                    <p class="project-stack">"Rust, Axum y PostgreSQL"</p>
                 </div>
                 <Latency/>
             </article>
@@ -127,6 +163,7 @@ fn Experience() -> impl IntoView {
 
 #[component]
 pub fn Portfolio() -> impl IntoView {
+    document().set_title("Asaed Reyes | Portafolio y blog");
     // Al volver del blog, el router busca el ancla antes de montar estas secciones.
     let hash = leptos_router::hooks::use_location().hash.get_untracked();
     if !hash.is_empty() {
