@@ -22,7 +22,7 @@ pub fn SkillBadge(name: &'static str) -> impl IntoView {
                     }
                 }
             >
-                <i class=skill.icon.clone() style:color=skill.color.clone() aria-hidden="true"></i>
+                <i class=skill.icon.clone() style:--icon-color=skill.color.clone() aria-hidden="true"></i>
                 {name}
             </button>
 

@@ -1,6 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 490" role="group"
      aria-label="Atajos a los proyectos" stroke="#192f4b" stroke-width="2.4"
      stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <style>
+    :root[data-theme="dark"] .street {
+      --street-skyline: #273e5b;
+      --street-cloud: #527294;
+      --street-wires: #8197af;
+      --street-road: #1e3048;
+      --street-curb: #546f8d;
+      --street-pavement: #8a9fb5;
+      --street-tree: #418879;
+      --street-clinic: #89b8b8;
+      --street-shop: #edbe90;
+      --street-window: #ffd18a;
+      --street-reflection: #d69262;
+      --street-shadow: #344e6a;
+    }
+    :root[data-theme="dark"] .street .daylight { display: none; }
+    :root[data-theme="dark"] .street .nightlight { display: inline; }
+    :root[data-theme="dark"] .street .street-wires { stroke: var(--street-wires); }
+    :root[data-theme="dark"] .street .unlit {
+      --street-window: #50769b;
+      --street-reflection: #36516f;
+    }
+  </style>
   <defs>
     <g id="maceta">
       <path d="M-6 0Q-26-20-22-35Q-7-31-5-18Q-8-36 2-48Q13-36 6-15Q11-32 22-32Q24-13 7 0" fill="#65aa7f"/>
@@ -8,14 +31,14 @@
       <path d="M-14-4H14L10 17H-10Z" fill="#ef8756"/>
       <rect x="-16" y="-7" width="32" height="6" fill="#ffbc81" rx="1.5"/>
     </g>
-    <g id="ramas" fill="#60a983">
+    <g id="ramas" fill="var(--street-tree, #60a983)">
       <path d="M-28 20C-47 19-51-4-37-13C-44-31-23-42-11-37C-3-57 26-52 29-33C50-33 56-8 44 2C57 22 36 39 15 31C5 50-22 42-28 20Z"/>
       <path d="M-35-11Q-19-10-16-22M9 22Q13 10 25 15M21-31L26-25" stroke-width="2"/>
     </g>
     <g id="ventana">
       <rect width="46" height="64" fill="#fafffa"/>
-      <rect x="5" y="5" width="36" height="54" fill="#a5c8e2"/>
-      <path d="M6 6H40V21L6 38Z" fill="#7196b8" stroke="none"/>
+      <rect x="5" y="5" width="36" height="54" fill="var(--street-window, #a5c8e2)"/>
+      <path d="M6 6H40V21L6 38Z" fill="var(--street-reflection, #7196b8)" stroke="none"/>
       <path d="M11 47L23 35M17 50L31 36" stroke="white" stroke-width="3"/>
       <path d="M5 21H41M23 5V21"/>
       <path d="M-3 64H49V70H-3Z" fill="#fefffc"/>
@@ -55,20 +78,33 @@
 
   <g aria-hidden="true">
     <!-- Cielo y perfil de la calle -->
-    <circle cx="500" cy="159" r="101" fill="#ffdb80" stroke="none"/>
-    <path d="M24 359V280H59V242H112V261H156V210H347V178H392V200H431V151H486V193H565V250H609V217H659V272H694V360Z" stroke="none" fill="#dfebf8"/>
-    <path d="M28 181H126M39 181Q44 168 57 171C70 143 99 157 100 173Q111 171 117 181M535 102H670M548 102Q552 86 571 88Q586 59 613 76Q621 81 624 92Q643 85 648 102M645 118H684M43 198H67" stroke="#96b4d5" stroke-width="2"/>
-    <path d="M390 68Q401 66 407 76Q410 66 421 63M431 40Q438 39 444 46Q446 39 455 37M356 92Q361 91 367 96Q369 90 375 89"/>
+    <circle class="daylight" cx="500" cy="159" r="101" fill="#ffdb80" stroke="none"/>
+    <g class="nightlight" display="none" stroke="none" fill="#ffe5aa">
+      <path d="M493 34A46 46 0 1 0 536 99A51 51 0 0 1 493 34Z"/>
+      <path d="M120 60V76M112 68H128M391 39V53M384 46H398M575 31V45M568 38H582M654 142V156M647 149H661M40 207V217M35 212H45" stroke="#ffe5aa" stroke-width="3"/>
+      <g fill="#aacde9">
+        <circle cx="58" cy="84" r="3"/>
+        <circle cx="172" cy="23" r="2.5"/>
+        <circle cx="237" cy="85" r="3"/>
+        <circle cx="352" cy="64" r="2.5"/>
+        <circle cx="413" cy="97" r="3.5"/>
+        <circle cx="523" cy="56" r="3"/>
+        <circle cx="649" cy="57" r="2.5"/>
+      </g>
+    </g>
+    <path d="M24 359V280H59V242H112V261H156V210H347V178H392V200H431V151H486V193H565V250H609V217H659V272H694V360Z" stroke="none" fill="var(--street-skyline, #dfebf8)"/>
+    <path d="M28 181H126M39 181Q44 168 57 171C70 143 99 157 100 173Q111 171 117 181M535 102H670M548 102Q552 86 571 88Q586 59 613 76Q621 81 624 92Q643 85 648 102M645 118H684M43 198H67" stroke="var(--street-cloud, #96b4d5)" stroke-width="2"/>
+    <path class="daylight" d="M390 68Q401 66 407 76Q410 66 421 63M431 40Q438 39 444 46Q446 39 455 37M356 92Q361 91 367 96Q369 90 375 89"/>
     <!-- Cables, postes y antenas -->
     <path d="M80 286V98H88V295M67 110H101V116H67Z" fill="#b2c1c9"/>
-    <path d="M73 110V101M95 110V101M16 127Q47 126 73 103Q172 169 264 92M16 144Q55 142 95 103Q145 142 193 122" stroke-width="1.9"/>
-    <path d="M204 126V41M174 50H234M185 60H223M192 70H216M192 50V44M216 50V44M397 201V136M378 147H416M387 156H407"/>
-    <path d="M19 399L102 355H656L710 399L633 439H66L12 414Z" stroke="none" fill="#d5e3ed"/>
+    <path class="street-wires" d="M73 110V101M95 110V101M16 127Q47 126 73 103Q172 169 264 92M16 144Q55 142 95 103Q145 142 193 122" stroke-width="1.9"/>
+    <path class="street-wires" d="M204 126V41M174 50H234M185 60H223M192 70H216M192 50V44M216 50V44M397 201V136M378 147H416M387 156H407"/>
+    <path d="M19 399L102 355H656L710 399L633 439H66L12 414Z" stroke="none" fill="var(--street-road, #d5e3ed)"/>
     <path d="M63 404L139 359H673L601 404ZM78 404V417H604L681 370V359" fill="#9ab3cf"/>
-    <path d="M38 407H637L699 370V383L637 420H38Z" fill="#b7cde0"/>
-    <path d="M38 407L103 370H699L637 407Z" fill="#f6f2e5"/>
+    <path d="M38 407H637L699 370V383L637 420H38Z" fill="var(--street-curb, #b7cde0)"/>
+    <path d="M38 407L103 370H699L637 407Z" fill="var(--street-pavement, #f6f2e5)"/>
     <path d="M84 407L125 383M175 407L211 386M268 407L307 384M376 407L411 387M480 407L521 383M583 407L621 384M637 407V419M154 407V419M335 407V419M522 407V419" stroke-width="1.6"/>
-    <path d="M48 431H136M186 431H202M290 428H414M503 438H601M645 422L684 399M133 451H270M440 455H475" stroke="#94acc6" stroke-width="2"/>
+    <path d="M48 431H136M186 431H202M290 428H414M503 438H601M645 422L684 399M133 451H270M440 455H475" stroke="var(--street-curb, #94acc6)" stroke-width="2"/>
     <!-- Jacaranda y árboles del fondo -->
     <use href="#ramas" transform="translate(632 289) scale(1.36)" fill="#599e7e"/>
     <use href="#ramas" transform="translate(636 230) scale(.97 1.15)"/>
@@ -87,7 +123,7 @@
       <path d="M16 19V34M16 39V47" stroke="#ecf6fb" stroke-width="3"/>
     </g>
     <path d="M117 124L171 93H375V352L322 383H117Z" fill="#9bbfbc"/>
-    <path d="M117 124H322V383H117Z" fill="#d8ebe2"/>
+    <path d="M117 124H322V383H117Z" fill="var(--street-clinic, #d8ebe2)"/>
     <path d="M117 132H322V153L117 165ZM322 132L375 100V129L322 153Z" fill="#96c1b6" stroke="none"/>
     <path d="M117 304H322V383H117Z" fill="#93c8ba"/>
     <path d="M110 118L166 86H381L327 118Z" fill="#fffdf3"/>
@@ -98,7 +134,7 @@
     <use href="#maceta" transform="translate(141 100) scale(.85)"/>
     <use href="#maceta" transform="translate(166 107) scale(.58)"/>
     <use href="#ventana" x="138" y="157"/>
-    <use href="#ventana" x="197" y="157"/>
+    <use class="unlit" href="#ventana" x="197" y="157"/>
     <use href="#ventana" x="256" y="157"/>
     <path d="M125 141H139M135 149H153M290 238H309M279 233H287M181 143H200" stroke="#689d97" stroke-width="1.7"/>
     <path d="M115 258L322 258V311L291 330H115Z" fill="#608a8c" stroke="none" opacity=".5"/>
@@ -110,8 +146,8 @@
     <path d="M135 314H210V332L135 354Z" stroke="none" fill="#668fad"/>
     <path d="M159 313V365M186 313V365M139 320H205"/>
     <path d="M230 298H307V383H230Z" fill="#f9fffa"/>
-    <path class="glass" d="M235 304H302V376H235Z" fill="#78a8bd"/>
-    <path d="M236 305H301V322L236 349Z" fill="#4a728e" stroke="none"/>
+    <path class="glass" d="M235 304H302V376H235Z" fill="var(--street-window, #78a8bd)"/>
+    <path d="M236 305H301V322L236 349Z" fill="var(--street-reflection, #4a728e)" stroke="none"/>
     <path d="M269 304V376M261 341V355M276 341V355M244 364L254 354M280 334L292 322"/>
     <path d="M224 377H313V384H224ZM218 384H319V391H218Z" fill="#f1f5ec"/>
     <path d="M225 293H310L319 303H218Z" fill="#3c9d90"/>
@@ -124,7 +160,7 @@
     <title>Ventu, tienda web y móvil</title>
     <!-- Terraza sobre la tienda -->
     <path d="M344 208L400 176H639V350L583 383H344Z" fill="#e69a6f"/>
-    <path d="M344 208H583V383H344Z" fill="#ffdeb0"/>
+    <path d="M344 208H583V383H344Z" fill="var(--street-shop, #ffdeb0)"/>
     <path d="M344 214H582V229L344 239ZM584 215L638 182V204L584 229Z" stroke="none" fill="#ecab7c"/>
     <path d="M335 206L392 173H648L592 206Z" fill="#ffefd5"/>
     <path d="M335 206H592V218H335Z" fill="#ffb472"/>
@@ -148,6 +184,7 @@
     <rect class="glass" x="367" y="291" width="121" height="78" fill="#7ba9bd"/>
     <path d="M368 294H486V343H368Z" stroke="none" fill="#345473"/>
     <path d="M367 355H488V369H367Z" fill="#f1b475"/>
+    <path class="nightlight" display="none" d="M387 322H407L424 354H370ZM447 322H467L484 354H430Z" fill="#ffe3a1" fill-opacity=".55" stroke="none"/>
     <use href="#luz" x="397" y="291"/>
     <use href="#luz" x="457" y="291"/>
     <path d="M387 345V337C387 327 399 327 399 337V345M380 337H406L409 355H377Z" fill="#ffb557"/>
@@ -207,7 +244,7 @@
 
   <a href="#point" aria-label="Ir al proyecto Point" transform="translate(499 355)">
     <title>Point, punto de venta</title>
-    <ellipse cx="102" cy="99" rx="108" ry="7" fill="#b6c9da" stroke="none"/>
+    <ellipse cx="102" cy="99" rx="108" ry="7" fill="var(--street-shadow, #b6c9da)" stroke="none"/>
     <path d="M5 84V12Q5 4 14 4H126V84Z" fill="#fffdf6"/>
     <path d="M126 17H155Q164 17 169 26L184 51L201 57Q206 58 206 65V84H126Z" fill="#7399f5"/>
     <path class="glass" d="M136 25H157Q160 25 163 31L175 51H136Z" fill="#3e668d"/>

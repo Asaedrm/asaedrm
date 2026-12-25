@@ -7,7 +7,7 @@ pub fn SkillModal(skill: SkillData) -> impl IntoView {
     view! {
         <dialog id=skill.id aria-label=label class="modal modal-bottom sm:modal-middle">
             <div class="modal-box">
-                <h3><i class=skill.icon aria-hidden="true" style:color=skill.color></i>{skill.name}</h3>
+                <h3><i class=skill.icon aria-hidden="true" style:--icon-color=skill.color></i>{skill.name}</h3>
                 <p>{skill.description}</p>
                 {(!skill.projects.is_empty()).then(|| view! {
                     <h4>"Proyectos"</h4>
