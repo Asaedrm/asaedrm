@@ -64,7 +64,6 @@ pub fn get_skill_details(name: &str) -> SkillData {
             color: "#91351e".to_string(),
             description: "Uso Rust para construir servicios HTTP con Axum e interfaces web con Leptos y WebAssembly.".to_string(),
             projects: vec![
-                Project { name: "Forge Core".to_string(), description: "Bibliotecas de Rust para las API de Medora y Ventu. La versión 0.9 limita el acceso a las métricas y oculta los datos del proveedor en los errores de correo.".to_string() },
                 Project { name: "Este portafolio".to_string(), description: "Desarrollado con Leptos (CSR) y Rust.".to_string() },
                 Project { name: "Point".to_string(), description: "La caja de escritorio usa Tauri y Rust para recibir por la red local los códigos que escanea el celular.".to_string() },
             ],

@@ -1,5 +1,5 @@
 use crate::EMAIL;
-use crate::components::{latency::Latency, skill_badge::SkillBadge};
+use crate::components::skill_badge::SkillBadge;
 use leptos::prelude::*;
 
 #[component]
@@ -54,27 +54,34 @@ fn Point() -> impl IntoView {
                 </svg>
                 "Point"
             </h3>
-            <p>"Prototipo de punto de venta para tiendas con varias sucursales. Un QR vincula el celular a la caja de escritorio para escanear productos. Al simular el cobro, se actualiza el inventario y se genera un ticket digital."</p>
+            <p>"Punto de venta para tiendas con varias sucursales. Desde la caja puedes simular una venta, generar un ticket digital y consultar el inventario de cada sucursal."</p>
             <p class="project-stack">"Angular, Tauri, Rust y Flutter"</p>
-            <details class="point-ticket">
-                <summary>
-                    "Ver ticket de ejemplo"
-                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                        <path d="M4 7L10 13L16 7"/>
-                    </svg>
-                </summary>
-                <div class="receipt">
-                    <strong>"Point · Venta simulada"</strong>
-                    <dl>
-                        <div><dt>"Refresco Cola 600 ml"</dt><dd>"$20.00"</dd></div>
-                        <div><dt>"Leche entera 1 L"</dt><dd>"$28.50"</dd></div>
-                        <div class="receipt-total"><dt>"Total MXN"</dt><dd>"$48.50"</dd></div>
-                        <div><dt>"Efectivo"</dt><dd>"$50.00"</dd></div>
-                        <div><dt>"Cambio"</dt><dd>"$1.50"</dd></div>
-                    </dl>
-                </div>
-                <p>"En Point Wallet, el comprador puede consultar sus tickets de distintas sucursales y descargarlos en PDF."</p>
-            </details>
+            <div>
+                <PilotLink
+                    href="https://point.asaedrm.com/"
+                    label="Probar Point"
+                    access="Demo sin iniciar sesión"
+                />
+                <details class="point-ticket">
+                    <summary>
+                        "Ver ticket de ejemplo"
+                        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path d="M4 7L10 13L16 7"/>
+                        </svg>
+                    </summary>
+                    <div class="receipt">
+                        <strong>"Point · Venta simulada"</strong>
+                        <dl>
+                            <div><dt>"Refresco Cola 600 ml"</dt><dd>"$20.00"</dd></div>
+                            <div><dt>"Leche entera 1 L"</dt><dd>"$28.50"</dd></div>
+                            <div class="receipt-total"><dt>"Total MXN"</dt><dd>"$48.50"</dd></div>
+                            <div><dt>"Efectivo"</dt><dd>"$50.00"</dd></div>
+                            <div><dt>"Cambio"</dt><dd>"$1.50"</dd></div>
+                        </dl>
+                    </div>
+                    <p>"En Point Wallet, el comprador puede consultar sus tickets de distintas sucursales y descargarlos en PDF."</p>
+                </details>
+            </div>
         </article>
     }
 }
@@ -117,15 +124,6 @@ fn Projects() -> impl IntoView {
                 </article>
                 <Point/>
             </div>
-            <article class="forge" id="forge">
-                <div>
-                    <h3>"Forge Core"</h3>
-                    <p>"Construí las API de Medora y Ventu con las mismas bibliotecas de Rust. Cada aplicación gestiona sus propios datos. La herramienta de línea de comandos permite crear módulos y probar actualizaciones en una copia del proyecto."</p>
-                    <p>"Durante la validación de Forge 0.9, las dos API procesaron "<strong>"72 000 solicitudes sin errores"</strong>" en una prueba local de 30 minutos."</p>
-                    <p class="project-stack">"Rust, Axum y PostgreSQL"</p>
-                </div>
-                <Latency/>
-            </article>
         </section>
     }
 }
@@ -152,7 +150,6 @@ fn Experience() -> impl IntoView {
                     <p>"Agentes de código con Codex"</p>
                 </header>
                 <ul>
-                    <li>"En Forge usé Codex para implementar la firma de webhooks y verificar el origen de cada aviso."</li>
                     <li>"En Medora preparé una prueba de concurrencia para comprobar qué sucede cuando dos personas reservan la misma cita."</li>
                     <li>"En Ventu automaticé las pruebas de compra y recuperación de contraseña en Android."</li>
                 </ul>
