@@ -13,6 +13,48 @@ struct Post {
 
 const POSTS: &[Post] = &[
     Post {
+        slug: "unreal-engine-navegador",
+        title: "Cómo llevar una demo de Unreal Engine 5.9 al navegador",
+        topic: "Unreal Engine · WebGPU",
+        summary: "Prepara un nivel para WebAssembly, ábrelo en Chrome y mide cuánto tarda el jugador en dar el primer salto.",
+        markdown: include_str!("../content/blog/unreal-engine-navegador.md"),
+    },
+    Post {
+        slug: "unreal-python-actores",
+        title: "Cuenta los actores de un nivel de Unreal con Python",
+        topic: "Unreal Engine · Python",
+        summary: "Genera un inventario por clase desde el editor y descubre por qué una lámpara dentro de un Blueprint puede pasar inadvertida.",
+        markdown: include_str!("../content/blog/unreal-python-actores.md"),
+    },
+    Post {
+        slug: "godot-luz-de-ventana",
+        title: "Cómo simular la luz de una ventana en Godot 4.7",
+        topic: "Godot · Iluminación 3D",
+        summary: "Monta una escena con dos cajas y una esfera para ver cómo el tamaño de una luz rectangular cambia los reflejos y las sombras.",
+        markdown: include_str!("../content/blog/godot-luz-de-ventana.md"),
+    },
+    Post {
+        slug: "steam-fps-generados",
+        title: "¿Por qué un juego a 120 FPS puede sentirse lento?",
+        topic: "Steam · Videojuegos",
+        summary: "Usa el monitor de rendimiento de Steam para distinguir los fotogramas generados de los que renderiza el juego y comparar dos partidas.",
+        markdown: include_str!("../content/blog/steam-fps-generados.md"),
+    },
+    Post {
+        slug: "localsend-archivos-sin-nube",
+        title: "Del celular a la PC sin cables ni nube con LocalSend",
+        topic: "Código abierto · LocalSend",
+        summary: "Transfiere una grabación por Wi-Fi entre dispositivos de distintos sistemas y revisa qué ocurre si no se encuentran en la red.",
+        markdown: include_str!("../content/blog/localsend-archivos-sin-nube.md"),
+    },
+    Post {
+        slug: "duckdb-ventas-csv",
+        title: "Cómo contar ventas en un CSV con DuckDB",
+        topic: "Código abierto · SQL",
+        summary: "Averigua por qué cuatro filas representan tres compras y cómo detectar un error que cambia el ticket promedio de una tienda.",
+        markdown: include_str!("../content/blog/duckdb-ventas-csv.md"),
+    },
+    Post {
         slug: "primer-modelo-local",
         title: "Tu primera IA local en una PC o laptop",
         topic: "Ollama · Primeros pasos",
@@ -55,7 +97,7 @@ pub fn Blog() -> impl IntoView {
     view! {
         <header class="intro blog-intro">
             <h1>"Blog"</h1>
-            <p class="lead">"Guías para usar IA en tu computadora, crear herramientas con Rust y dar tus primeros pasos con CUDA."</p>
+            <p class="lead">"Guías prácticas sobre videojuegos, herramientas de código abierto, IA local y programación con Rust."</p>
         </header>
         <div class="entries">
             {POSTS.iter().map(|post| view! {
@@ -90,6 +132,8 @@ fn render_markdown(markdown: &str, can_copy: bool) -> String {
                     "toml" => "TOML",
                     "cpp" => "CUDA C++",
                     "python" => "Python",
+                    "sql" => "SQL",
+                    "csv" => "CSV",
                     _ => "Código",
                 };
                 Some(Event::Html(format!(
